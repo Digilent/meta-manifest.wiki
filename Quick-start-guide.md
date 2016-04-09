@@ -311,9 +311,10 @@ from SD card. An example of uEnv.txt that loads bitstream before kernel booting:
     uenvcmd=run mmc_loadbitstream && run sdboot
 
 ### loading bitstream with SPL in SD boot mode
-Currently the SPL loads both the bitstream format, .bit and .bin, and look for a specific bitstream
-filename, **bitstream**, by default. The following shows the bitstream loading logic in SPL:
- 1. first try to load bitstream in .bit format. 
+Currently the SPL loads both the bitstream format, .bit and .bin, and looks for a specific bitstream
+filename, **bitstream**. The following shows the bitstream loading logic in SPL:
+
+ 1. Try to load bitstream in .bit format. 
  2. If it failed, it will try to load the bistream as .bin format.
 
 To support this fail back bitstream loading method, the bitstream file must be name "**bitsteam**".
