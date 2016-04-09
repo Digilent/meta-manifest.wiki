@@ -303,6 +303,23 @@ the bitstream loaded before kernel.
     u-boot> set bootcmd fatload mmc 0 \$load_addr download.bit\;fpga loadb 0 \$load_addr \$filesize\;run \$modeboot
     u-boot> saveenv
 
+[Optional] Another alternative for **SD boot mode** is using the uEnv.txt. 
+uEnv.txt allows custom command set to load the bitstream before booting kernel
+from SD card. An example of uEnv.txt that loads bitstream before kernel booting:
+
+    mmc_loadbitstream=fatload mmc 0 $load_addr download.bit && fpga loadb 0 $load_addr $filesize
+    uenvcmd=run mmc_loadbitstream && run sdboot
+
+### loading bitstream with SPL in SD boot mode
+Currently the SPL loads both the bitstream format, .bit and .bin, and look for a specific bitstream
+filename, **bitstream**, by default. The following shows the bitstream loading logic in SPL:
+ 1. first try to load bitstream in .bit format. 
+ 2. If it failed, it will try to load the bistream as .bin format.
+
+To support this fail back bitstream loading method, the bitstream file must be name "**bitsteam**".
+For example, if your bitstream is call download.bit, you need to rename it to "bitstream" in sdcard
+to allow SPL to load it.
+
 ###  Using sdimg
 This requires a computer with an SD card reader to install the SD image
 (sdimg).
