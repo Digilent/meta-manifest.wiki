@@ -285,8 +285,7 @@ SD card:
  * download.bit
  * u-boot-dtb.img
 
-**IMPORTANT Note: User must stop at u-boot and loads the FPGA bitstream manually!!!
-otherwise kernel will not boot**
+**IMPORTANT Note: User must have u-boot SPL (the FSBL) automatically load the FPGA bitstream or stop at u-boot and load it manually!!! Otherwise the kernel will not boot. The next two sections describe these two methods**
 
 ### loading bitstream in U-Boot
 Steps to load the download.bit in u-boot.
@@ -312,14 +311,14 @@ from SD card. An example of uEnv.txt that loads bitstream before kernel booting:
 
 ### loading bitstream with SPL in SD boot mode
 Currently the SPL loads both the bitstream format, .bit and .bin, and looks for a specific bitstream
-filename, **bitstream**. The following shows the bitstream loading logic in SPL:
+filename, **bitstream**. Note the filename must be "bitstream" with no type indicated (not "bitstream.bit"). The following shows the bitstream loading logic in SPL:
 
- 1. Try to load bitstream in .bit format. 
- 2. If it failed, it will try to load the bistream as .bin format.
+ 1. Try to load **bitstream** in .bit format. 
+ 2. If it failed, it will try to load **bitstream** as .bin format.
 
-To support this fail back bitstream loading method, the bitstream file must be name "**bitsteam**".
-For example, if your bitstream is call download.bit, you need to rename it to "bitstream" in sdcard
-to allow SPL to load it.
+If you copied the four files listed above for SD boot and you would like to have u-boot SPL automatically
+load the bitstream for you (meaning you don't need to mess with the u-boot environment variables) then you
+just need to rename "download.bit" to "bitstream".
 
 ###  Using sdimg
 This requires a computer with an SD card reader to install the SD image
